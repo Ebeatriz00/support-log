@@ -48,12 +48,12 @@ export type Paged<T> = {
   totalPages: number
 }
 
-export type IncidentFilters = {
-  status?: IncidentStatus
-  priority?: IncidentPriority
-  moduleId?: string
-  search?: string
+export type QueueFilters = { moduleId: string; search: string }
+
+export type IncidentFilters = QueueFilters & {
+  status: IncidentStatus
   page: number
+  pageSize: number
 }
 
 export type CreateIncidentInput = {

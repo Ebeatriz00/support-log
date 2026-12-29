@@ -12,7 +12,7 @@ export function BarList({ rows }: { rows: BarRow[] }) {
     <div className="flex flex-col gap-3">
       {rows.map((row) => (
         <div key={row.label} className="grid grid-cols-[7rem_1fr] items-center gap-3 text-sm">
-          <span className="truncate text-slate-600">{row.label}</span>
+          <span className="truncate text-muted">{row.label}</span>
           <div className="flex items-center gap-2">
             <div className="flex h-4 gap-0.5" style={{ width: `${(total(row) / max) * 85}%` }}>
               {row.segments
@@ -30,7 +30,7 @@ export function BarList({ rows }: { rows: BarRow[] }) {
                   />
                 ))}
             </div>
-            <span className="text-xs tabular-nums text-slate-600">{total(row)}</span>
+            <span className="text-xs tabular-nums text-muted">{total(row)}</span>
           </div>
         </div>
       ))}

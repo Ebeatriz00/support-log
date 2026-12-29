@@ -13,7 +13,7 @@ public sealed class CreateIncidentHandler(IAppDbContext db, TimeProvider timePro
     {
         if (!await db.Modules.AnyAsync(m => m.Id == request.ModuleId, cancellationToken))
         {
-            throw new NotFoundException("Module");
+            throw new NotFoundException("el módulo");
         }
 
         var incident = new Incident(

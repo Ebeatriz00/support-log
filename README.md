@@ -14,6 +14,20 @@ Registro y análisis de las atenciones de soporte a un ERP: cada incidencia se r
 
 Contraseña: `Demo123!`
 
+## Experiencia
+
+![Bandeja con el mapa de espera, la lista y el caso abierto](docs/screenshots/inbox.png)
+
+- **Mapa de espera:** cada caso pendiente es un punto según su prioridad y el tiempo que lleva esperando. Los naranjas nadie los ha tomado. Al elegir un punto se abre el caso.
+- **Una sola bandeja:** la lista ordena por urgencia y antigüedad, y el caso se atiende al lado sin cambiar de página. Con `J` y `K` se pasa de un caso a otro.
+- **Lo que ya funcionó:** junto al caso aparecen soluciones parecidas y en cuántos de los casos encontrados sirvieron. "Usar esta solución" la agrega a la respuesta sin borrar lo escrito.
+- **Menos casos repetidos:** al registrar uno nuevo se buscan soluciones mientras se escribe.
+- **Móvil y teclado:** en el teléfono la bandeja y el caso van en pantallas separadas. `Ctrl+K` busca casos y páginas.
+
+| Métricas | Móvil |
+|---|---|
+| ![Métricas de soporte](docs/screenshots/dashboard.png) | ![Bandeja en móvil](docs/screenshots/inbox-mobile.png) |
+
 ## Qué muestra
 
 - **Búsqueda full-text en PostgreSQL** (`tsvector` generado + índice GIN, diccionario español): "facturas" encuentra "factura"; las sugerencias de casos similares usan la misma búsqueda.

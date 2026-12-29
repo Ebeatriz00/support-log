@@ -12,14 +12,14 @@ export function ColumnChart({ series, groups }: { series: ColumnSeries[]; groups
 
   return (
     <div>
-      <div className="flex items-end gap-2 border-b border-slate-200" style={{ height: HEIGHT }}>
+      <div className="flex items-end gap-2 border-b border-line" style={{ height: HEIGHT }}>
         {groups.map((group) => (
           <div
             key={group.label}
             {...bind(
               `${group.label}\n${series.map((s, i) => `${s.label}: ${group.values[i]}`).join('\n')}`,
             )}
-            className="flex h-full flex-1 items-end justify-center gap-0.5 rounded hover:bg-slate-50"
+            className="flex h-full flex-1 items-end justify-center gap-0.5 rounded hover:bg-canvas"
           >
             {group.values.map((value, i) => (
               <div
@@ -31,7 +31,7 @@ export function ColumnChart({ series, groups }: { series: ColumnSeries[]; groups
           </div>
         ))}
       </div>
-      <div className="mt-1 flex gap-2 text-[10px] text-slate-500">
+      <div className="mt-1 flex gap-2 text-xs text-muted">
         {groups.map((group, i) => (
           <span key={group.label} className="flex-1 text-center">
             {i % 2 === 0 ? group.label : ''}

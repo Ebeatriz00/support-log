@@ -11,5 +11,5 @@ internal static class IncidentQueries
 {
     public static async Task<Incident> GetIncidentAsync(this IAppDbContext db, Guid id, CancellationToken cancellationToken) =>
         await db.Incidents.SingleOrDefaultAsync(i => i.Id == id, cancellationToken)
-        ?? throw new NotFoundException("Incident");
+        ?? throw new NotFoundException("el caso");
 }

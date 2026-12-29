@@ -9,7 +9,7 @@ type PaginationProps = {
 
 export function Pagination({ page, totalPages, total, onChange }: PaginationProps) {
   return (
-    <div className="mt-4 flex items-center justify-between text-sm text-slate-600">
+    <div className="mt-4 flex items-center justify-between text-sm text-muted">
       <span>{total} registros</span>
       <div className="flex items-center gap-2">
         <Button variant="secondary" disabled={page <= 1} onClick={() => onChange(page - 1)}>

@@ -1,10 +1,10 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { RequireAuth } from '../features/auth/RequireAuth'
 import { MainLayout } from '../layouts/MainLayout'
 import { DashboardPage } from '../pages/DashboardPage'
-import { IncidentDetailPage } from '../pages/IncidentDetailPage'
-import { IncidentsPage } from '../pages/IncidentsPage'
+import { InboxPage } from '../pages/InboxPage'
 import { LoginPage } from '../pages/LoginPage'
+import { NewIncidentPage } from '../pages/NewIncidentPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SolutionsPage } from '../pages/SolutionsPage'
 
@@ -16,9 +16,10 @@ export const router = createBrowserRouter([
       {
         element: <MainLayout />,
         children: [
-          { index: true, element: <DashboardPage /> },
-          { path: 'incidents', element: <IncidentsPage /> },
-          { path: 'incidents/:id', element: <IncidentDetailPage /> },
+          { index: true, element: <Navigate to="/incidents" replace /> },
+          { path: 'dashboard', element: <DashboardPage /> },
+          { path: 'incidents/new', element: <NewIncidentPage /> },
+          { path: 'incidents/:id?', element: <InboxPage /> },
           { path: 'solutions', element: <SolutionsPage /> },
         ],
       },

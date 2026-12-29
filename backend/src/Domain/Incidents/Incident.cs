@@ -23,8 +23,8 @@ public sealed class Incident
         DateTimeOffset now)
     {
         Id = Guid.CreateVersion7();
-        Title = Guard.Required(title, nameof(Title));
-        Description = Guard.Required(description, nameof(Description));
+        Title = Guard.Required(title, "el título");
+        Description = Guard.Required(description, "la descripción");
         ModuleId = moduleId;
         Category = category;
         Priority = priority;
@@ -66,19 +66,19 @@ public sealed class Incident
     }
 
     public void Comment(Guid authorId, string text, DateTimeOffset now) =>
-        AddNote(NoteKind.Comment, authorId, Guard.Required(text, "Comment"), now);
+        AddNote(NoteKind.Comment, authorId, Guard.Required(text, "el comentario"), now);
 
     public void Resolve(Guid userId, string solution, int timeSpentMinutes, DateTimeOffset now)
     {
         EnsureNotResolved();
         if (string.IsNullOrWhiteSpace(solution) || solution.Trim().Length < MinimumSolutionLength)
         {
-            throw new DomainException($"The solution must have at least {MinimumSolutionLength} characters so others can reuse it.");
+            throw new DomainException($"La solución debe tener al menos {MinimumSolutionLength} caracteres para que otros puedan reutilizarla.");
         }
 
         AssigneeId ??= userId;
         Solution = solution.Trim();
-        TimeSpentMinutes = (int)Guard.Positive(timeSpentMinutes, nameof(TimeSpentMinutes));
+        TimeSpentMinutes = (int)Guard.Positive(timeSpentMinutes, "El tiempo invertido");
         Status = IncidentStatus.Resolved;
         ResolvedAt = now;
         AddNote(NoteKind.Resolved, userId, Solution, now);
@@ -88,14 +88,14 @@ public sealed class Incident
     {
         if (Status != IncidentStatus.Resolved)
         {
-            throw new DomainException("Only resolved incidents can be reopened.");
+            throw new DomainException("Solo se reabren los casos resueltos.");
         }
 
         Status = IncidentStatus.InProgress;
         Solution = null;
         TimeSpentMinutes = null;
         ResolvedAt = null;
-        AddNote(NoteKind.Reopened, userId, Guard.Required(reason, "Reason"), now);
+        AddNote(NoteKind.Reopened, userId, Guard.Required(reason, "el motivo"), now);
     }
 
     private void AddNote(NoteKind kind, Guid authorId, string? text, DateTimeOffset now)
@@ -108,7 +108,7 @@ public sealed class Incident
     {
         if (Status == IncidentStatus.Resolved)
         {
-            throw new DomainException("The incident is already resolved. Reopen it first.");
+            throw new DomainException("El caso ya está resuelto. Primero hay que reabrirlo.");
         }
     }
 }

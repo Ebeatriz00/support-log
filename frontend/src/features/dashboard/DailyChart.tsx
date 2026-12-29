@@ -7,8 +7,8 @@ import type { Dashboard } from './api'
 
 const day = new Intl.DateTimeFormat('es-PE', { day: '2-digit', month: 'short', timeZone: 'UTC' })
 const chartSeries = [
-  { label: 'Registradas', color: series.first },
-  { label: 'Resueltas', color: series.second },
+  { label: 'Registrados', color: series.first },
+  { label: 'Resueltos', color: series.second },
 ]
 
 export function DailyChart({ daily }: { daily: Dashboard['daily'] }) {
@@ -19,13 +19,13 @@ export function DailyChart({ daily }: { daily: Dashboard['daily'] }) {
 
   return (
     <Card>
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-semibold">Últimos 14 días</h2>
+      <div className="mb-4 flex flex-wrap gap-2 items-center justify-between">
+        <h2 className="text-lg font-bold">Últimos 14 días</h2>
         <Legend items={chartSeries} />
       </div>
       <ColumnChart series={chartSeries} groups={groups} />
       <DataTable
-        headers={['Día', 'Registradas', 'Resueltas']}
+        headers={['Día', 'Registrados', 'Resueltos']}
         rows={groups.map((g) => [g.label, ...g.values])}
       />
     </Card>

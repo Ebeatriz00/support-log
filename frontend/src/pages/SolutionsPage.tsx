@@ -1,9 +1,13 @@
+import { Lightbulb } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
 import { useSolutionSearch } from '../features/solutions/api'
 import { SolutionCard } from '../features/solutions/SolutionCard'
+import { EmptyState } from '../shared/ui/EmptyState'
 import { PageHeader } from '../shared/ui/PageHeader'
 import { QueryState } from '../shared/ui/QueryState'
 import { TextField } from '../shared/ui/TextField'
+
+const examples = ['facturas serie', 'kardex', 'contraseña']
 
 export function SolutionsPage() {
   const [text, setText] = useState('')
@@ -11,33 +15,47 @@ export function SolutionsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Base de soluciones"
-        description="Busca en incidencias resueltas antes de atender una nueva. Entiende plurales y conjugaciones."
-      />
+      <PageHeader title="Soluciones" description="Lo que el equipo ya resolvió." />
       <TextField
-        label="¿Qué problema tiene el usuario?"
-        placeholder="Ej.: facturas serie"
+        label="¿Qué problema tiene la persona?"
+        type="search"
         value={text}
-        onChange={(e) => setText(e.target.value)}
-        className="mb-6 max-w-xl"
+        onChange={(event) => setText(event.target.value)}
+        className="max-w-2xl"
       />
-      {search.fetchStatus !== 'idle' || search.data ? (
+      <p className="mt-3 mb-8 flex flex-wrap items-center gap-2 text-sm">
+        Prueba con
+        {examples.map((example) => (
+          <button
+            key={example}
+            type="button"
+            className="min-h-8 rounded-control bg-brand-50 px-3 font-bold hover:bg-surface"
+            onClick={() => setText(example)}
+          >
+            {example}
+          </button>
+        ))}
+      </p>
+      {text.trim().length >= 3 && (
         <QueryState query={search}>
           {(hits) =>
             hits.length === 0 ? (
-              <p className="text-sm text-slate-500">Sin resultados. Prueba con otras palabras.</p>
+              <EmptyState
+                icon={Lightbulb}
+                title="Nadie ha resuelto algo así"
+                description="Prueba con menos palabras o con otras."
+              />
             ) : (
-              <div className="flex flex-col gap-3">
+              <ul className="grid gap-4 lg:grid-cols-2">
                 {hits.map((hit) => (
-                  <SolutionCard key={hit.incidentId} hit={hit} />
+                  <li key={hit.incidentId}>
+                    <SolutionCard hit={hit} />
+                  </li>
                 ))}
-              </div>
+              </ul>
             )
           }
         </QueryState>
-      ) : (
-        <p className="text-sm text-slate-500">Escribe al menos 3 letras.</p>
       )}
     </>
   )

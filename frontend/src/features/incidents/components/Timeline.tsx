@@ -3,19 +3,22 @@ import { noteLabels } from '../labels'
 import type { IncidentDetail } from '../types'
 
 export function Timeline({ notes }: { notes: IncidentDetail['notes'] }) {
-  if (notes.length === 0) return <p className="text-sm text-slate-500">Sin movimientos todavía.</p>
+  if (notes.length === 0) return <p className="text-sm text-muted">Sin movimientos todavía.</p>
 
   return (
-    <ol className="flex flex-col gap-4 border-l border-slate-200 pl-4">
+    <ol className="ml-1.5 flex flex-col gap-5 border-l-2 border-line pl-5">
       {notes.map((note, index) => (
         <li key={index} className="relative">
-          <span className="absolute top-1.5 -left-[21px] size-2.5 rounded-full bg-slate-300 ring-2 ring-white" />
-          <p className="text-sm">
-            <span className="font-medium">{note.authorName}</span> {noteLabels[note.kind]}
-            <span className="text-xs text-slate-500"> · {formatDate(note.createdAt)}</span>
+          <span
+            aria-hidden
+            className="absolute top-1.5 -left-[1.7rem] size-3 rounded-full bg-graphite ring-4 ring-surface"
+          />
+          <p>
+            <strong>{note.authorName}</strong> {noteLabels[note.kind]}
           </p>
-          {note.text && (
-            <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{note.text}</p>
+          <p className="text-sm text-muted">{formatDate(note.createdAt)}</p>
+          {note.text && note.kind !== 'Resolved' && (
+            <p className="mt-1 whitespace-pre-line">{note.text}</p>
           )}
         </li>
       ))}

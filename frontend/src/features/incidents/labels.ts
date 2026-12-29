@@ -7,9 +7,9 @@ import type {
 } from './types'
 
 export const statusLabels: Record<IncidentStatus, string> = {
-  Open: 'Abierta',
+  Open: 'Sin tomar',
   InProgress: 'En atención',
-  Resolved: 'Resuelta',
+  Resolved: 'Resuelto',
 }
 
 export const priorityLabels: Record<IncidentPriority, string> = {
@@ -36,9 +36,9 @@ export const categoryLabels: Record<IncidentCategory, string> = {
 
 export const noteLabels: Record<NoteKind, string> = {
   Comment: 'comentó',
-  Assigned: 'tomó la incidencia',
-  Resolved: 'la resolvió',
-  Reopened: 'la reabrió',
+  Assigned: 'tomó el caso',
+  Resolved: 'lo resolvió',
+  Reopened: 'lo reabrió',
 }
 
 export const toOptions = <T extends string>(labels: Record<T, string>) =>

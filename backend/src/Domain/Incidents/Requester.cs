@@ -6,8 +6,8 @@ public sealed record Requester
 {
     public Requester(string name, string area)
     {
-        Name = Guard.Required(name, nameof(Name));
-        Area = Guard.Required(area, nameof(Area));
+        Name = Guard.Required(name, "el nombre del solicitante");
+        Area = Guard.Required(area, "el área del solicitante");
     }
 
     public string Name { get; init; }

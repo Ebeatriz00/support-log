@@ -14,17 +14,14 @@ export function CategoryChart({ byCategory }: { byCategory: Dashboard['byCategor
 
   return (
     <Card>
-      <h2 className="mb-4 font-semibold">Por categoría</h2>
+      <h2 className="mb-4 text-lg font-bold">Por categoría</h2>
       <BarList
         rows={rows.map((r) => ({
           label: r.label,
-          segments: [{ label: 'Incidencias', value: r.count, color: series.first }],
+          segments: [{ label: 'Casos', value: r.count, color: series.first }],
         }))}
       />
-      <DataTable
-        headers={['Categoría', 'Incidencias']}
-        rows={rows.map((r) => [r.label, r.count])}
-      />
+      <DataTable headers={['Categoría', 'Casos']} rows={rows.map((r) => [r.label, r.count])} />
     </Card>
   )
 }

@@ -1,4 +1,4 @@
 export const series = {
-  first: '#257de0',
-  second: '#f47230',
+  first: '#d9580d',
+  second: '#2f73ad',
 }

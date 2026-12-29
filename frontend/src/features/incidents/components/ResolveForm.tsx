@@ -1,54 +1,47 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import { z } from 'zod'
+import type { UseFormReturn } from 'react-hook-form'
 import { Alert } from '../../../shared/ui/Alert'
 import { Button } from '../../../shared/ui/Button'
 import { TextArea } from '../../../shared/ui/TextArea'
 import { TextField } from '../../../shared/ui/TextField'
 import { incidentsApi } from '../api'
 import { useIncidentAction } from '../hooks'
+import type { ResolveValues } from '../resolveSchema'
 
-const schema = z.object({
-  solution: z
-    .string()
-    .trim()
-    .min(20, 'Describe la solución con al menos 20 caracteres para que otros puedan reutilizarla'),
-  timeSpentMinutes: z.number({ error: 'Requerido' }).int().min(1, 'Mínimo 1').max(10000),
-})
+type ResolveFormProps = { incidentId: string; form: UseFormReturn<ResolveValues> }
 
-type ResolveValues = z.infer<typeof schema>
-
-export function ResolveForm({ incidentId }: { incidentId: string }) {
-  const resolve = useIncidentAction((values: ResolveValues) =>
-    incidentsApi.resolve(incidentId, values.solution, values.timeSpentMinutes),
+export function ResolveForm({ incidentId, form }: ResolveFormProps) {
+  const resolve = useIncidentAction(
+    (values: ResolveValues) =>
+      incidentsApi.resolve(incidentId, values.solution, values.timeSpentMinutes),
+    'Caso resuelto',
   )
-  const { register, handleSubmit, formState } = useForm<ResolveValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { solution: '', timeSpentMinutes: 15 },
-  })
+  const { register, handleSubmit, formState } = form
 
   return (
     <form
       onSubmit={handleSubmit((values) => resolve.mutate(values))}
       noValidate
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-4"
     >
       <TextArea
         label="Solución aplicada"
+        rows={5}
         error={formState.errors.solution?.message}
         {...register('solution')}
       />
-      <TextField
-        label="Tiempo invertido (min)"
-        type="number"
-        className="max-w-40"
-        error={formState.errors.timeSpentMinutes?.message}
-        {...register('timeSpentMinutes', { valueAsNumber: true })}
-      />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <TextField
+          label="Tiempo invertido (min)"
+          type="number"
+          className="w-44"
+          error={formState.errors.timeSpentMinutes?.message}
+          {...register('timeSpentMinutes', { valueAsNumber: true })}
+        />
+        <Button type="submit" loading={resolve.isPending}>
+          Marcar como resuelto
+        </Button>
+      </div>
       {resolve.error && <Alert>{resolve.error.message}</Alert>}
-      <Button type="submit" className="self-end" loading={resolve.isPending}>
-        Marcar como resuelta
-      </Button>
     </form>
   )
 }

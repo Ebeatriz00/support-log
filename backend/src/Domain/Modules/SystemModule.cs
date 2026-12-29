@@ -11,7 +11,7 @@ public sealed class SystemModule
     public SystemModule(string name)
     {
         Id = Guid.CreateVersion7();
-        Name = Guard.Required(name, nameof(Name));
+        Name = Guard.Required(name, "el nombre del módulo");
     }
 
     public Guid Id { get; private set; }
